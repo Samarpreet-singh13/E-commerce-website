@@ -3,8 +3,11 @@ import Home from "../pages/Home"
 import Shop from "../pages/Shop"
 import Cart from "../pages/Cart"
 import ProductDetails from "../pages/ProductDetail.jsx"
-
+import Login from "../pages/Login"
+import Register from "../pages/Register"
 import { Routes, Route } from "react-router-dom"
+import ProtectedRoute from "./ProtectedRoutes.jsx"
+
 
 export default function AppRoutes() {
   return (
@@ -16,10 +19,20 @@ export default function AppRoutes() {
         <Layout><Shop /></Layout>
       } />
       <Route path="/cart" element={
-        <Layout><Cart /></Layout>
+        <Layout>
+          <ProtectedRoute>
+            <Cart />
+          </ProtectedRoute>
+        </Layout>
       } />
       <Route path="/product/:id" element={
         <Layout><ProductDetails /></Layout>
+      } />
+      <Route path="/login" element={
+        <Layout><Login /></Layout>
+      } />
+      <Route path="/register" element={
+        <Layout><Register /></Layout>
       } />
     </Routes>
   )

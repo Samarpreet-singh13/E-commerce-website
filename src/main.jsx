@@ -4,16 +4,14 @@ import { BrowserRouter } from "react-router-dom"
 import App from './App'
 import './index.css'
 import { CartProvider } from "./context/CartContext"
+import { AuthProvider } from "./context/AuthContext"
 
 ReactDOM.createRoot(document.getElementById('root')).render(
-<CartProvider>
-
-  <BrowserRouter>
-
-    <App />
-
-  </BrowserRouter>
-
-</CartProvider>
-
+<AuthProvider>
+  <CartProvider>
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+  </CartProvider>
+</AuthProvider>
 )

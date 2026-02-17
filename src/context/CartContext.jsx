@@ -1,11 +1,13 @@
-import { createContext, useReducer } from "react"
+import { createContext } from "react"
 import { cartReducer } from "./reducer/cartReducer"
+import { useReducer, useEffect } from "react"
+
 
 export const CartContext = createContext()
 
 const initialState = {
 
-  items: []
+  items: JSON.parse(localStorage.getItem("cartItems")) || []
 
 }
 
@@ -15,6 +17,15 @@ export const CartProvider = ({ children }) => {
     cartReducer,
     initialState
   )
+  useEffect(() => {
+
+  localStorage.setItem(
+    "cartItems",
+    JSON.stringify(state.items)
+  )
+
+}, [state.items])
+
 
   return (
 
