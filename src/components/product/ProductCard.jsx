@@ -2,8 +2,8 @@ import { Link } from "react-router-dom"
 
 export default function ProductCard({ product }) {
   return (
+    
     <Link to={`/product/${product.id}`}>
-
       <div className="border rounded-xl overflow-hidden shadow-sm hover:shadow-lg transition">
 
         <div className="aspect-square overflow-hidden">

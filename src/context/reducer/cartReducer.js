@@ -1,7 +1,5 @@
 export const cartReducer = (state, action) => {
-
     switch (action.type) {
-
         case "ADD_TO_CART":
             const existingItem = state.items.find(
                 item => item.id === action.payload.id
@@ -29,7 +27,6 @@ export const cartReducer = (state, action) => {
                     }
                 ]
             }
-
         case "REMOVE_FROM_CART":
             return {
                 ...state,
@@ -37,7 +34,6 @@ export const cartReducer = (state, action) => {
                     item => item.id !== action.payload
                 )
             }
-
         case "INCREASE_QTY":
             return {
                 ...state,
@@ -62,10 +58,7 @@ export const cartReducer = (state, action) => {
                         : item
                 ).filter(item => item.quantity > 0)
             }
-
         default:
             return state
-
     }
-
 }

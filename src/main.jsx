@@ -5,11 +5,13 @@ import App from './App'
 import './index.css'
 import { CartProvider } from "./context/CartContext"
 import { AuthProvider } from "./context/AuthContext"
+import { Toaster } from "react-hot-toast"
 
 ReactDOM.createRoot(document.getElementById('root')).render(
 <AuthProvider>
   <CartProvider>
     <BrowserRouter>
+      <Toaster />
       <App />
     </BrowserRouter>
   </CartProvider>

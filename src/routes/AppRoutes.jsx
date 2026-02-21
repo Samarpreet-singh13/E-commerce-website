@@ -7,6 +7,8 @@ import Login from "../pages/Login"
 import Register from "../pages/Register"
 import { Routes, Route } from "react-router-dom"
 import ProtectedRoute from "./ProtectedRoutes.jsx"
+import Checkout from "../pages/Checkout"
+import OrderSuccess from "../pages/OrderSuccess"
 
 
 export default function AppRoutes() {
@@ -33,6 +35,18 @@ export default function AppRoutes() {
       } />
       <Route path="/register" element={
         <Layout><Register /></Layout>
+      } />
+      <Route path="/checkout" element={
+        <Layout>
+          <ProtectedRoute>
+            <Checkout />
+          </ProtectedRoute>
+        </Layout>
+      } />
+      <Route path="/success" element={
+        <Layout>
+          <OrderSuccess />
+        </Layout>
       } />
     </Routes>
   )
